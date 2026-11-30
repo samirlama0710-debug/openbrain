@@ -16,7 +16,7 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 - "Ask your brain": on-device keyword retrieval over saved notes, showing matching source notes
 - JSON backup/restore and Markdown export
 - Responsive mobile-first interface and offline app shell
-- Local browser storage; no analytics and no external AI calls
+- IndexedDB-first browser storage with automatic migration from the previous localStorage MVP and a best-effort localStorage mirror; no analytics and no external AI calls
 
 **AI honesty:** "Ask your brain" is currently a deterministic local retrieval feature, not a generative LLM. It never uploads notes. A model-powered assistant and automatic web/PDF ingestion remain roadmap items.
 
@@ -31,7 +31,7 @@ Open http://localhost:8080.
 This is a static site. Enable GitHub Pages in repository Settings → Pages and select **GitHub Actions** as the deployment source. The included workflow publishes the repository root.
 
 ## Privacy and limitations
-Data is stored in this browser using localStorage. It is not synchronized between devices and may be lost if browser/site data is cleared. Export regular JSON backups. Do not store sensitive information on shared devices.
+Data is stored in this browser using IndexedDB (with a localStorage fallback). It is not synchronized between devices and may be lost if browser/site data is cleared or evicted. Export regular JSON backups. Do not store sensitive information on shared devices.
 
 This MVP does not yet provide generative LLM chat, automatic web/PDF ingestion, voice transcription, encrypted cloud sync or automatic AI organization. The local assistant only retrieves matching notes; it does not generate conclusions.
 
