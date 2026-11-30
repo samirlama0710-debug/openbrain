@@ -5,7 +5,7 @@
 
 ## Live demo
 
-The current production build is hosted on Vercel: https://openbrain-rust.vercel.app/ . The production project is connected to the public GitHub repository `samirlama0710-debug/openbrain` on the `main` branch. Vercel reports the production deployment as `READY`. The GitHub App integration is enabled; automatic redeployment should be verified after the next commit lands.
+The current production build is hosted on Vercel: https://openbrain-rust.vercel.app/ . The production project is connected to the public GitHub repository `samirlama0710-debug/openbrain` on the `main` branch. Vercel reports the production deployment as `READY`. Automatic GitHub-to-Vercel production deployment is verified: a commit pushed to `main` triggered a Git-sourced Vercel production build and reached `READY`.
 
 ## Current MVP
 - Create, edit and delete notes with categories and tags
