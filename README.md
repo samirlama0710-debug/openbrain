@@ -2,6 +2,11 @@
 
 **A free, local-first second brain.** Capture notes, ideas, decisions, projects and tasks. Search and revisit your knowledge without an account, subscription or paid AI API.
 
+
+## Live demo
+
+The current production build is hosted on Vercel: https://openbrain-rust.vercel.app/ . It is publicly accessible over HTTPS. This deployment was created from the repository's static files; GitHub-to-Vercel automatic redeployment is not connected yet. New repository commits will not automatically update this live deployment until the Git provider integration is installed and linked.
+
 ## Current MVP
 - Create, edit and delete notes with categories and tags
 - Inbox and searchable notes library
