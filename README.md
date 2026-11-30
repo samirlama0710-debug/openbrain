@@ -9,13 +9,16 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 
 ## Current MVP
 - Create, edit and delete notes with categories and tags
+- Capture source URLs and reopen original sources
 - Inbox and searchable notes library
-- Tasks with completion state
-- Projects list
-- Daily notes
-- JSON export and import
-- Responsive mobile-first interface
-- Local browser storage; no analytics or external AI calls
+- Tasks with completion state and a basic projects list
+- Daily notes and a seven-day weekly review
+- "Ask your brain": on-device keyword retrieval over saved notes, showing matching source notes
+- JSON backup/restore and Markdown export
+- Responsive mobile-first interface and offline app shell
+- Local browser storage; no analytics and no external AI calls
+
+**AI honesty:** "Ask your brain" is currently a deterministic local retrieval feature, not a generative LLM. It never uploads notes. A model-powered assistant and automatic web/PDF ingestion remain roadmap items.
 
 ## Run locally
 Serve this directory over HTTP:
@@ -30,7 +33,7 @@ This is a static site. Enable GitHub Pages in repository Settings → Pages and 
 ## Privacy and limitations
 Data is stored in this browser using localStorage. It is not synchronized between devices and may be lost if browser/site data is cleared. Export regular JSON backups. Do not store sensitive information on shared devices.
 
-This MVP does not yet provide LLM chat, automatic web/PDF ingestion, voice transcription, encrypted cloud sync or automatic AI organization. No AI feature is claimed where none exists.
+This MVP does not yet provide generative LLM chat, automatic web/PDF ingestion, voice transcription, encrypted cloud sync or automatic AI organization. The local assistant only retrieves matching notes; it does not generate conclusions.
 
 ## Roadmap
 1. Verify deployment and mobile browser behavior.
