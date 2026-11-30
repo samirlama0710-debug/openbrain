@@ -6,5 +6,13 @@
   "display": "standalone",
   "background_color": "#0d1220",
   "theme_color": "#0d1220",
-  "description": "A free, local-first personal knowledge space."
+  "description": "A free, local-first personal knowledge space.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
