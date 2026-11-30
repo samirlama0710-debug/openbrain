@@ -11,7 +11,8 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 - Create, edit and delete notes with categories and tags
 - Capture source URLs and reopen original sources
 - Inbox and searchable notes library
-- Tasks with completion state and a basic projects list
+- Tasks with completion state
+- Structured project planning: goals, status, decisions, open questions and next action
 - Daily notes and a seven-day weekly review
 - "Ask your brain": on-device keyword retrieval over saved notes, showing matching source notes
 - JSON backup/restore and Markdown export
