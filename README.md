@@ -18,6 +18,7 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 - Connections explorer showing explicit note-to-note links, project-linked notes and unlinked notes
 - Daily notes and a seven-day weekly review
 - "Ask your brain": on-device keyword retrieval over saved notes, showing matching source notes
+- Optional AI inbox organization: user-confirmed processing of up to 20 inbox notes per batch; preserves original note bodies and source metadata
 - JSON backup/restore, Markdown export and local Markdown, text and sanitized HTML import
 - Responsive mobile-first interface and offline app shell
 - IndexedDB-first browser storage with automatic migration from the previous localStorage MVP, a best-effort localStorage mirror and up to five previous local recovery snapshots; no analytics
