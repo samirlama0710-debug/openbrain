@@ -70,7 +70,7 @@ OpenBrain is a free, open-source AI second brain that anyone can use, including 
 - Live static deployment: https://openbrain-rust.vercel.app/
 - Existing MVP: create/edit/delete notes, categories/tags, inbox, note search, tasks, structured project planning, daily note, seven-day weekly review, JSON backup/restore, Markdown export, responsive layout, manifest and service worker.
 - Browser storage is IndexedDB-first, with automatic migration from the previous localStorage MVP and a best-effort localStorage mirror. It remains device/browser-local and is not synced.
-- The currently deployed application does **not** yet contain a real LLM-powered assistant, automatic PDF/web ingestion, automatic organization, a robust relationship graph, or cross-device sync.
+- The application includes an optional OpenAI-compatible grounded-answer adapter. It is inactive until the user supplies an endpoint, model and key and consents per question. Automatic PDF/web ingestion, automatic organization and cross-device sync remain unfinished.
 - Deployment was uploaded as static files. Automatic redeployment on GitHub commits remains unfinished.
 
 ## Delivery sequence
@@ -121,9 +121,9 @@ The following Stage 1 features are now present in the repository:
 
 Still outstanding:
 - Browser-level automated interaction tests and iPhone Safari verification.
-- Schema-versioned, recoverable storage with stronger write-failure handling.
-- A connections explorer for explicit wiki links, project associations and unlinked notes; a richer visual graph remains planned.
-- Actual optional model adapter with user-owned credentials or a truly local model runtime.
-- Web/PDF/file ingestion and AI processing.
+- Schema-versioned IndexedDB v2 with up to five previous local snapshots and a manual recovery action; continue testing Safari storage failure and quota scenarios.
+- A basic connections explorer for explicit wiki links, project associations and unlinked notes is implemented; a richer visual graph remains planned.
+- Verify optional AI adapter against real providers and add a provider connection test; no provider key is bundled.
+- Web/PDF ingestion and AI-assisted processing; Markdown import is present.
 - Encrypted opt-in sync.
 - Vercel Git integration: verified on 2026-11-30. Commits pushed to `main` trigger Git-sourced Vercel production deployments that reach `READY`. The canonical user-facing domain is `https://openbrain-rust.vercel.app/`. Browser data remains isolated by origin; preview and production URLs do not share local IndexedDB/localStorage.
