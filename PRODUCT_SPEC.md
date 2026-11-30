@@ -112,7 +112,7 @@ Structured project records are now implemented in the repository: goal/outcome, 
 The following Stage 1 features are now present in the repository:
 - IndexedDB-first storage with automatic migration from the prior localStorage MVP and a localStorage fallback/mirror.
 - Optional HTTP(S) source URL field on notes, with safe clickable source display.
-- Markdown export for notes, in addition to JSON backup/restore.
+- Markdown export and import for notes, in addition to JSON backup/restore.
 - "Ask your brain" local keyword retrieval, ranking saved notes by title, tag and body matches and showing the exact matching notes. It is deliberately not described as generative AI.
 - Seven-day weekly review showing recently updated notes, open tasks, inbox items and repeated tags.
 - GitHub Pages deployment workflow runs on pushes to `main`.
