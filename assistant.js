@@ -16,7 +16,7 @@
     document.getElementById('aiKey').value = c.key;
     setStatus(c.key && c.endpoint && c.model ? 'AI provider configured for this browser tab. No notes are sent until you consent on a question.' : 'No AI provider configured. Local search remains available.');
   };
-  document.addEventListener('click', event => {
+  document.addEventListener('click', async event => {
     if (event.target.closest('#saveai')) {
       const endpoint = document.getElementById('aiEndpoint').value.trim();
       const model = document.getElementById('aiModel').value.trim();
