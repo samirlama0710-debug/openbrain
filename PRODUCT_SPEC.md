@@ -62,7 +62,7 @@ OpenBrain is a free, open-source AI second brain that anyone can use, including 
 - AI must be an optional adapter, not a mandatory paid dependency. Support user-selected OpenAI-compatible endpoints or locally available models only with explicit setup and clear privacy warnings. Do not ship a secret API key in public client code.
 - Retrieval must be grounded in stored notes and return source IDs/links.
 - Any future sync must be opt-in and designed around encryption and a documented threat model.
-- Keep deployment reproducible from the public Git repository. Vercel deployment currently exists as a static snapshot; automatic Git-to-Vercel redeployment is not yet connected.
+- Keep deployment reproducible from the public Git repository. Vercel production is connected to the GitHub `main` branch; Git-sourced commits trigger production deployments.
 
 ## Current verified baseline (2026-11-30)
 
@@ -71,7 +71,7 @@ OpenBrain is a free, open-source AI second brain that anyone can use, including 
 - Existing MVP: create/edit/delete notes, categories/tags, inbox, note search, tasks, structured project planning, daily note, seven-day weekly review, JSON backup/restore, Markdown export, responsive layout, manifest and service worker.
 - Browser storage is IndexedDB-first, with automatic migration from the previous localStorage MVP and a best-effort localStorage mirror. It remains device/browser-local and is not synced.
 - The application includes an optional OpenAI-compatible grounded-answer adapter. It is inactive until the user supplies an endpoint, model and key and consents per question. Automatic PDF/web ingestion, automatic organization and cross-device sync remain unfinished.
-- Deployment was uploaded as static files. Automatic redeployment on GitHub commits remains unfinished.
+- GitHub-to-Vercel production deployment is verified: commits to `main` trigger Git-sourced production deployments and reach `READY`.
 
 ## Delivery sequence
 
@@ -124,7 +124,7 @@ Still outstanding:
 - Schema-versioned IndexedDB v2 with up to five previous local snapshots and a manual recovery action; continue testing Safari storage failure and quota scenarios.
 - A basic connections explorer for explicit wiki links, project associations and unlinked notes is implemented; a richer visual graph remains planned.
 - Verify optional AI adapter against real providers and add a provider connection test; no provider key is bundled.
-- PDF/web ingestion and AI-assisted processing; Markdown, plain-text and sanitized HTML file import are present.
+- PDF file import is implemented using Mozilla PDF.js 6.5.438 loaded on demand from jsDelivr; text extraction occurs locally in the browser, with 20 MB, 100-page and 100,000-character limits. Scanned image-only PDFs require OCR and are not supported. Markdown, plain-text and sanitized HTML file import are also present.
 - AI-assisted inbox organization is implemented: explicit confirmation before sending up to 20 note titles/excerpts to the user-configured provider; strict response validation; original note bodies, source URLs, project links and creation dates are preserved.
 - Encrypted opt-in sync.
 - Vercel Git integration: verified on 2026-11-30. Commits pushed to `main` trigger Git-sourced Vercel production deployments that reach `READY`. The canonical user-facing domain is `https://openbrain-rust.vercel.app/`. Browser data remains isolated by origin; preview and production URLs do not share local IndexedDB/localStorage.
