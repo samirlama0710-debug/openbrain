@@ -126,4 +126,4 @@ Still outstanding:
 - Actual optional model adapter with user-owned credentials or a truly local model runtime.
 - Web/PDF/file ingestion and AI processing.
 - Encrypted opt-in sync.
-- Automatic Vercel Git integration: the Vercel GitHub integration is not installed for this repository. A manual production deployment can be made, but it does not make subsequent Git commits auto-deploy to Vercel.
+- Vercel Git integration: verified on 2026-11-30. Commits pushed to `main` trigger Git-sourced Vercel production deployments that reach `READY`. The canonical user-facing domain is `https://openbrain-rust.vercel.app/`. Browser data remains isolated by origin; preview and production URLs do not share local IndexedDB/localStorage.
