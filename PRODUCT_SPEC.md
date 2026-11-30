@@ -69,7 +69,7 @@ OpenBrain is a free, open-source AI second brain that anyone can use, including 
 - Public repository: https://github.com/samirlama0710-debug/openbrain
 - Live static deployment: https://openbrain-rust.vercel.app/
 - Existing MVP: create/edit/delete notes, categories/tags, inbox, note search, tasks, basic project list, daily note, JSON backup/restore, responsive layout, manifest and service worker.
-- Browser storage is currently localStorage. It is device/browser-local and not synced.
+- Browser storage is IndexedDB-first, with automatic migration from the previous localStorage MVP and a best-effort localStorage mirror. It remains device/browser-local and is not synced.
 - The currently deployed application does **not** yet contain a real LLM-powered assistant, automatic PDF/web ingestion, automatic organization, weekly review, robust relationship graph, or cross-device sync.
 - Deployment was uploaded as static files. Automatic redeployment on GitHub commits remains unfinished.
 
@@ -106,6 +106,7 @@ A feature is complete only when its behavior is implemented, tested on a mobile-
 ## Implementation update (2026-11-30, after MVP stabilization)
 
 The following Stage 1 features are now present in the repository:
+- IndexedDB-first storage with automatic migration from the prior localStorage MVP and a localStorage fallback/mirror.
 - Optional HTTP(S) source URL field on notes, with safe clickable source display.
 - Markdown export for notes, in addition to JSON backup/restore.
 - "Ask your brain" local keyword retrieval, ranking saved notes by title, tag and body matches and showing the exact matching notes. It is deliberately not described as generative AI.
@@ -114,7 +115,7 @@ The following Stage 1 features are now present in the repository:
 
 Still outstanding:
 - Browser-level automated interaction tests and iPhone Safari verification.
-- IndexedDB migration and schema-versioned, recoverable storage.
+- Schema-versioned, recoverable storage with stronger write-failure handling.
 - Rich project records (goal, status, decisions, open questions, next action).
 - Wiki links/backlinks and a full inspectable relationship graph.
 - Actual optional model adapter with user-owned credentials or a truly local model runtime.
