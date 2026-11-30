@@ -1,0 +1,10 @@
+{
+  "name": "OpenBrain — Your Second Brain",
+  "short_name": "OpenBrain",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1220",
+  "theme_color": "#0d1220",
+  "description": "A free, local-first personal knowledge space."
+}
