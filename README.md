@@ -19,7 +19,7 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 - Daily notes and a seven-day weekly review
 - "Ask your brain": on-device keyword retrieval over saved notes, showing matching source notes
 - Optional AI inbox organization: user-confirmed processing of up to 20 inbox notes per batch; preserves original note bodies and source metadata
-- JSON backup/restore, Markdown export and local Markdown, text and sanitized HTML import
+- JSON backup/restore, Markdown export and local Markdown, text, sanitized HTML and PDF text import
 - Responsive mobile-first interface and offline app shell
 - IndexedDB-first browser storage with automatic migration from the previous localStorage MVP, a best-effort localStorage mirror and up to five previous local recovery snapshots; no analytics
 
@@ -38,7 +38,7 @@ This is a static site. Enable GitHub Pages in repository Settings → Pages and 
 ## Privacy and limitations
 Data is stored in this browser using IndexedDB (with a localStorage fallback). It is not synchronized between devices and may be lost if browser/site data is cleared or evicted. Export regular JSON backups. Do not store sensitive information on shared devices. Storage is also isolated by website origin: the main `openbrain-rust.vercel.app` address, a Vercel preview URL and any alternate domain have separate browser databases. Export a JSON backup before switching URLs, then import it on the destination URL.
 
-Automatic web/PDF ingestion, voice transcription, encrypted cloud sync and automatic AI organization are not yet implemented. Optional AI answers require a user-supplied compatible provider and explicit per-question consent.
+Automatic webpage clipping, voice transcription, OCR for scanned PDFs and encrypted cloud sync are not yet implemented. AI-assisted inbox organization is opt-in and requires a user-supplied provider. Optional AI answers require a user-supplied compatible provider and explicit per-question consent.
 
 ## Roadmap
 1. Verify deployment and mobile browser behavior.
