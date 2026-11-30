@@ -15,7 +15,7 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 - Structured project planning: goals, status, decisions, open questions and next action
 - Daily notes and a seven-day weekly review
 - "Ask your brain": on-device keyword retrieval over saved notes, showing matching source notes
-- JSON backup/restore and Markdown export
+- JSON backup/restore, Markdown export and local Markdown import
 - Responsive mobile-first interface and offline app shell
 - IndexedDB-first browser storage with automatic migration from the previous localStorage MVP and a best-effort localStorage mirror; no analytics and no external AI calls
 
