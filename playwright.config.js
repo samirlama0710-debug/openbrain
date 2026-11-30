@@ -13,7 +13,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'webkit-mobile', use: { ...devices['iPhone 13'], defaultBrowserType: 'webkit' } }
+    { name: 'webkit-mobile', use: { ...devices['iPhone 13'], browserName: 'webkit' } }
   ],
   webServer: {
     command: 'python3 -m http.server 4173 --bind 127.0.0.1',
