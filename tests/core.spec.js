@@ -38,6 +38,7 @@ test('imports Markdown locally and exports a JSON backup', async ({ page }) => {
   });
   await page.getByRole('button', { name: 'All notes' }).click();
   await expect(page.getByText('Imported research')).toBeVisible();
+  await page.getByRole('button', { name: 'Privacy & backup' }).click();
 
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#export2').click();
@@ -91,6 +92,7 @@ test('requires explicit consent before sending matching notes to the configured 
   await page.locator('#aiModel').fill('test-model');
   await page.locator('#aiKey').fill('test-key-not-real');
   await page.locator('#saveai').click();
+  await expect(page.locator('#aistatus')).toContainText('Saved for this tab only');
 
   let sentPayload;
   await page.route('https://provider.example/v1/chat/completions', async route => {
@@ -108,6 +110,9 @@ test('requires explicit consent before sending matching notes to the configured 
   await expect(page.getByText('Private meeting note')).toBeVisible();
   expect(sentPayload).toBeUndefined();
 
+  await page.getByRole('button', { name: 'Privacy & backup' }).click();
+  await page.getByRole('button', { name: 'Ask your brain' }).click();
+  await page.locator('#question').fill('When is the project milestone?');
   await page.locator('#aiconsent').check();
   await page.getByRole('button', { name: 'Ask my brain' }).click();
   await expect(page.getByText('The milestone is Friday. [1]')).toBeVisible();
