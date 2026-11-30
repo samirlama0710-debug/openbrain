@@ -68,9 +68,9 @@ OpenBrain is a free, open-source AI second brain that anyone can use, including 
 
 - Public repository: https://github.com/samirlama0710-debug/openbrain
 - Live static deployment: https://openbrain-rust.vercel.app/
-- Existing MVP: create/edit/delete notes, categories/tags, inbox, note search, tasks, basic project list, daily note, JSON backup/restore, responsive layout, manifest and service worker.
+- Existing MVP: create/edit/delete notes, categories/tags, inbox, note search, tasks, structured project planning, daily note, seven-day weekly review, JSON backup/restore, Markdown export, responsive layout, manifest and service worker.
 - Browser storage is IndexedDB-first, with automatic migration from the previous localStorage MVP and a best-effort localStorage mirror. It remains device/browser-local and is not synced.
-- The currently deployed application does **not** yet contain a real LLM-powered assistant, automatic PDF/web ingestion, automatic organization, weekly review, robust relationship graph, or cross-device sync.
+- The currently deployed application does **not** yet contain a real LLM-powered assistant, automatic PDF/web ingestion, automatic organization, a robust relationship graph, or cross-device sync.
 - Deployment was uploaded as static files. Automatic redeployment on GitHub commits remains unfinished.
 
 ## Delivery sequence
@@ -116,11 +116,12 @@ The following Stage 1 features are now present in the repository:
 - "Ask your brain" local keyword retrieval, ranking saved notes by title, tag and body matches and showing the exact matching notes. It is deliberately not described as generative AI.
 - Seven-day weekly review showing recently updated notes, open tasks, inbox items and repeated tags.
 - GitHub Pages deployment workflow runs on pushes to `main`.
+- A Node.js syntax/feature smoke-check workflow is configured for pushes and pull requests.
+- The service worker shell cache was bumped to `openbrain-shell-v3` to invalidate stale installed app shells.
 
 Still outstanding:
 - Browser-level automated interaction tests and iPhone Safari verification.
 - Schema-versioned, recoverable storage with stronger write-failure handling.
-- Wiki links/backlinks and a full inspectable relationship graph.
 - Wiki links/backlinks and a full inspectable relationship graph.
 - Actual optional model adapter with user-owned credentials or a truly local model runtime.
 - Web/PDF/file ingestion and AI processing.
