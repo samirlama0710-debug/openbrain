@@ -122,7 +122,7 @@ The following Stage 1 features are now present in the repository:
 Still outstanding:
 - Browser-level automated interaction tests and iPhone Safari verification.
 - Schema-versioned, recoverable storage with stronger write-failure handling.
-- Wiki links/backlinks and a full inspectable relationship graph.
+- A connections explorer for explicit wiki links, project associations and unlinked notes; a richer visual graph remains planned.
 - Actual optional model adapter with user-owned credentials or a truly local model runtime.
 - Web/PDF/file ingestion and AI processing.
 - Encrypted opt-in sync.
