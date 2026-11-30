@@ -17,6 +17,7 @@
     setStatus(c.key && c.endpoint && c.model ? 'AI provider configured for this browser tab. No notes are sent until you consent on a question.' : 'No AI provider configured. Local search remains available.');
   };
   document.addEventListener('click', async event => {
+    if (event.target.closest('#organizeinbox')) { await organizeInbox(); }
     if (event.target.closest('#saveai')) {
       const endpoint = document.getElementById('aiEndpoint').value.trim();
       const model = document.getElementById('aiModel').value.trim();
@@ -54,6 +55,69 @@
     }
     if (event.target.closest('[data-view="settings"]')) setTimeout(populate, 0);
   });
+
+
+  const setOrgStatus = message => { const el = document.getElementById('organizeStatus'); if (el) el.textContent = message; };
+  const organizeInbox = async () => {
+    const config = readConfig();
+    if (!config.endpoint || !config.model || !config.key) {
+      setOrgStatus('Configure your own AI provider in Privacy & backup first. No notes were sent.');
+      return;
+    }
+    const pending = state.notes.filter(note => note.type === 'inbox');
+    if (!pending.length) { setOrgStatus('Your inbox is already empty.'); return; }
+    const batch = pending.slice(0, 20);
+    if (!confirm('Send ' + batch.length + ' inbox note(s) (title and up to 1,500 characters each) to your configured AI provider for suggested titles, categories and tags? Original note text and sources will be preserved.')) return;
+    const allowed = new Set(['note','idea','source','decision','inbox']);
+    const payload = batch.map(note => ({id:note.id,title:(note.title||'').slice(0,180),content:(note.body||'').slice(0,1500)}));
+    setOrgStatus('Organizing ' + batch.length + ' inbox note(s)…');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60000);
+    try {
+      let response;
+      try {
+        response = await fetch(config.endpoint, {
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':'Bearer '+config.key},
+          body:JSON.stringify({model:config.model,temperature:0.1,messages:[
+            {role:'system',content:'You organize personal knowledge notes. Return ONLY a valid JSON object: {"items":[{"id":"exact input id","title":"concise title","type":"note|idea|source|decision|inbox","tags":["short-tag"]}]}. Include every input id exactly once. Preserve meaning. Never invent facts. Choose source for clipped/reference material, decision for explicit decisions, idea for proposals, note for general knowledge. Use inbox only if unclear. Tags: 1-5 short lowercase strings. Do not return note bodies, summaries, tasks, projects, URLs, or any other fields.'},
+            {role:'user',content:JSON.stringify(payload)}
+          ]}),
+          signal:controller.signal
+        });
+      } finally { clearTimeout(timeout); }
+      if (!response.ok) throw new Error('Provider returned HTTP '+response.status+'. Check provider settings and CORS.');
+      const data = await response.json();
+      const raw = data?.choices?.[0]?.message?.content;
+      const content = Array.isArray(raw) ? raw.map(part => part.text || '').join('\n') : raw;
+      if (typeof content !== 'string') throw new Error('Provider returned no text.');
+      const parsed = JSON.parse(content.trim().replace(/^\x60\x60\x60(?:json)?\s*/i,'').replace(/\s*\x60\x60\x60$/,''));
+      if (!Array.isArray(parsed.items)) throw new Error('Provider response did not contain an items array.');
+      const allowedIds = new Set(batch.map(note => note.id));
+      const updates = new Map();
+      parsed.items.forEach(item => {
+        if (!item || !allowedIds.has(item.id) || updates.has(item.id)) return;
+        const title = typeof item.title === 'string' ? item.title.trim().slice(0,180) : '';
+        const tags = Array.isArray(item.tags) ? [...new Set(item.tags.filter(tag => typeof tag === 'string').map(tag => tag.trim().toLowerCase().replace(/[^\p{L}\p{N}-]+/gu,'-').replace(/^-|-$/g,'').slice(0,32)).filter(Boolean))].slice(0,5) : [];
+        updates.set(item.id,{title,type:allowed.has(item.type)?item.type:'inbox',tags});
+      });
+      if (updates.size !== batch.length) throw new Error('The AI response was incomplete or contained invalid note IDs. No notes were changed.');
+      updates.forEach((value,id) => {
+        const note = state.notes.find(item => item.id === id);
+        if (!note) return;
+        if (value.title) note.title = value.title;
+        note.type = value.type;
+        note.tags = value.tags;
+        note.updated = new Date().toISOString();
+      });
+      save();
+      render();
+      const left = state.notes.filter(note => note.type === 'inbox').length;
+      setOrgStatus('Organized ' + updates.size + ' note(s). Original note bodies, sources, project links and creation dates were preserved. ' + left + ' inbox note(s) remain.');
+    } catch (error) {
+      setOrgStatus((error.name === 'AbortError' ? 'Request timed out.' : error.message) + ' No note changes were applied.');
+    }
+  };
 
   const rankNotes = query => {
     const stop = new Set(['what','when','where','which','about','with','from','that','this','have','your','were','does','did','the','and','for','are','was','how','can','could','would','should','into','then','there','their','mine','tell','show']);
