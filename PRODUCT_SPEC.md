@@ -1,0 +1,103 @@
+# OpenBrain — Product Specification
+
+**Product promise:** Your knowledge. Your memory. Your system. Your control.
+
+OpenBrain is a free, open-source AI second brain that anyone can use, including people who cannot afford subscriptions. It must be usable from an iPhone, work as a Progressive Web App, and remain useful without a paid AI subscription. This is a real product, not a prompt collection or a static mock-up.
+
+## Non-negotiable principles
+
+- Free core functionality for everyone; no subscription gate for capture, storage, search, export or basic organization.
+- Open source (MIT unless a dependency requires a compatible alternative).
+- Privacy-first and local-first by default. Do not send private notes to a model or third party without explicit user configuration and consent.
+- iPhone-first responsive design; installation through Safari Add to Home Screen.
+- Offline-capable for core capture, reading and search.
+- User owns their data: portable export/import, clear deletion controls, no vendor lock-in.
+- No fake AI claims. Clearly distinguish deterministic local features from actual model-powered features.
+- Never require SSH deploy keys or ask the user to paste private credentials into chat.
+
+## Product modules
+
+| Feature | Required behavior |
+|---|---|
+| Smart Inbox | Capture text, links, files and ideas quickly; keep uncategorized items in an inbox until processed. |
+| Knowledge Base | Organize notes, links, documents and files with tags, types, metadata and source references. |
+| AI Assistant | Answer questions using the user's saved knowledge, show supporting source notes, and say when evidence is missing. |
+| Projects | Track goals, status, open questions, decisions, next actions and linked knowledge. |
+| Daily Brain | Daily notes, reflection prompts and an end-of-day review. |
+| Weekly Review | Surface recurring ideas, contradictions, open loops and three useful priorities for the next week. |
+| Search | Search across all saved knowledge quickly on-device. |
+| Connections | Link related notes, projects, people, sources and ideas; make links inspectable and editable. |
+| Import / Export | Portable JSON and Markdown export/import; never trap user data. |
+
+## Capture and organization workflow
+
+1. Capture everything into Inbox first; do not interrupt capture with excessive questions.
+2. Preserve original content and source URL/file metadata.
+3. Process each item into a concise title, three-line summary, key facts, tags, date and source link.
+4. Split long sources into smaller linked notes without losing the original.
+5. Suggest a project or related note only when there is evidence; never invent connections.
+6. Keep an index of topics and links, with bounded size and no broken references.
+7. If content conflicts, preserve both versions and surface the disagreement.
+8. Ask up to five setup questions only during initial onboarding when genuinely necessary; otherwise infer safe defaults.
+
+## Assistant behavior
+
+- Answer from the user's own notes first.
+- Cite/link the exact note or source used.
+- If notes do not cover the question, explicitly say so; optionally separate external research from personal knowledge.
+- If notes disagree, show both sides.
+- Never fabricate facts, quotations, source URLs, tasks or memories.
+- Projects should expose goal, status, open questions, decisions and next step.
+- Daily review should summarize captured items, completed work, missing context and one next action.
+- Weekly review should identify recurring ideas, contradictions, open loops and three priorities.
+- A resurfacing feature should bring back one older note only when relevant to current work.
+- Monthly maintenance should identify duplicates, broken links, unlinked notes and index growth; do not silently delete or overwrite user data.
+
+## Technical direction
+
+- Keep the first release static-hostable and manageable from an iPhone.
+- Local-first storage with a migration path from the current localStorage MVP to IndexedDB.
+- PWA manifest and service worker for installability and offline shell.
+- Search and basic organization must work without network access.
+- AI must be an optional adapter, not a mandatory paid dependency. Support user-selected OpenAI-compatible endpoints or locally available models only with explicit setup and clear privacy warnings. Do not ship a secret API key in public client code.
+- Retrieval must be grounded in stored notes and return source IDs/links.
+- Any future sync must be opt-in and designed around encryption and a documented threat model.
+- Keep deployment reproducible from the public Git repository. Vercel deployment currently exists as a static snapshot; automatic Git-to-Vercel redeployment is not yet connected.
+
+## Current verified baseline (2026-11-30)
+
+- Public repository: https://github.com/samirlama0710-debug/openbrain
+- Live static deployment: https://openbrain-rust.vercel.app/
+- Existing MVP: create/edit/delete notes, categories/tags, inbox, note search, tasks, basic project list, daily note, JSON backup/restore, responsive layout, manifest and service worker.
+- Browser storage is currently localStorage. It is device/browser-local and not synced.
+- The currently deployed application does **not** yet contain a real LLM-powered assistant, automatic PDF/web ingestion, automatic organization, weekly review, robust relationship graph, or cross-device sync.
+- Deployment was uploaded as static files. Automatic redeployment on GitHub commits remains unfinished.
+
+## Delivery sequence
+
+### Stage 1 — Stabilize the free local-first core
+- Improve mobile navigation and accessibility.
+- Add robust validation, schema versioning and safe migrations.
+- Improve projects with status, goal, decisions, open questions and next actions.
+- Add source/link capture and Markdown import/export.
+- Add weekly review and inspectable note connections.
+- Add automated smoke tests and document recovery/backup.
+
+### Stage 2 — Grounded assistant
+- Build retrieval over local notes.
+- Show source-linked answers and explicit "not found in your notes" behavior.
+- Add an optional AI provider adapter with user-controlled credentials/configuration.
+- Never claim local AI or free unlimited model access where that is not actually available.
+
+### Stage 3 — Ingestion and automation
+- Add paste/link/document capture paths with clear source provenance.
+- Add optional voice capture/transcription where a genuinely free/private path exists.
+- Add daily/weekly automation only where supported by the user's device/browser or configured service.
+
+### Stage 4 — Sharing and sync, only after privacy design
+- Evaluate opt-in encrypted sync and multi-device restore.
+- Keep the core usable without an account and without cloud sync.
+
+## Definition of done
+
+A feature is complete only when its behavior is implemented, tested on a mobile-sized viewport, its data survives reload/export/import, privacy implications are documented, and the live deployment is verified. A successful HTTP response alone does not prove the feature works.
