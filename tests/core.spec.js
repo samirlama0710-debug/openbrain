@@ -139,3 +139,23 @@ test('delete-all removes current records and all recovery snapshots', async ({ p
   expect(dbState.state.notes).toHaveLength(0);
   expect(dbState.snapshots).toHaveLength(0);
 });
+
+test('tests an AI provider using a note-free request', async ({ page }) => {
+  await page.getByRole('button', { name: 'Privacy & backup' }).click();
+  await page.locator('#aiEndpoint').fill('https://provider.example/v1/chat/completions');
+  await page.locator('#aiModel').fill('test-model');
+  await page.locator('#aiKey').fill('test-key-not-real');
+  await page.locator('#saveai').click();
+  let payload;
+  await page.route('https://provider.example/v1/chat/completions', async route => {
+    payload = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ choices: [{ message: { content: 'OPENBRAIN_OK' } }] })
+    });
+  });
+  await page.locator('#testai').click();
+  await expect(page.locator('#aistatus')).toContainText('Connection test passed');
+  expect(payload.messages).toEqual([{ role: 'user', content: 'Reply with exactly OPENBRAIN_OK.' }]);
+});
