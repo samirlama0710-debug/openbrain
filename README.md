@@ -15,6 +15,7 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 - Structured project planning: goals, status, decisions, open questions and next action
 - Link notes to projects; see linked-note counts and safely detach notes when a project is deleted
 - Wiki-style `[[Note title]]` links with clickable navigation and automatic backlinks
+- Connections explorer showing explicit note-to-note links, project-linked notes and unlinked notes
 - Daily notes and a seven-day weekly review
 - "Ask your brain": on-device keyword retrieval over saved notes, showing matching source notes
 - JSON backup/restore, Markdown export and local Markdown import
