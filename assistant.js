@@ -34,6 +34,37 @@
         document.getElementById('aiKey').value = '';
       } catch (error) { setStatus(error.message); }
     }
+    if (event.target.closest('#testai')) {
+      const config = readConfig();
+      if (!config.endpoint || !config.model || !config.key) {
+        setStatus('Configure and save an HTTPS provider endpoint, model and key first. No request was sent.');
+        return;
+      }
+      const button = document.getElementById('testai');
+      button.disabled = true;
+      setStatus('Testing provider connection with a note-free prompt…');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(config.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + config.key },
+          body: JSON.stringify({ model: config.model, temperature: 0, max_tokens: 20, messages: [{ role: 'user', content: 'Reply with exactly OPENBRAIN_OK.' }] }),
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error('Provider returned HTTP ' + response.status + '. Check endpoint, key, model and CORS.');
+        const data = await response.json();
+        const raw = data?.choices?.[0]?.message?.content;
+        const answer = Array.isArray(raw) ? raw.map(part => part.text || '').join('') : raw;
+        if (typeof answer !== 'string' || !answer.trim()) throw new Error('Provider connected but returned no text.');
+        setStatus(answer.trim().includes('OPENBRAIN_OK') ? 'Connection test passed. The provider returned the expected response. No saved notes were sent.' : 'Provider responded, but the test phrase did not match. Check model compatibility. No saved notes were sent.');
+      } catch (error) {
+        setStatus((error.name === 'AbortError' ? 'Connection test timed out after 15 seconds.' : error.message) + ' No saved notes were sent.');
+      } finally {
+        clearTimeout(timeout);
+        button.disabled = false;
+      }
+    }
     if (event.target.closest('#recover')) {
       if (!db) { alert('IndexedDB is unavailable in this browser; no recovery snapshots can be read.'); return; }
       try {
