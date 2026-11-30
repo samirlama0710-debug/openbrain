@@ -12,6 +12,6 @@ for (const feature of ['function projectEditor','projectId','openQuestions','ren
 assert.ok(html.includes('data-project='), 'Project cards must be editable');
 for (const feature of ['originwarning','canonicalHost','Notes are stored separately for each website address','writeQueue=writeQueue.then']) assert.ok(html.includes(feature), 'Missing storage safety feature: ' + feature);
 for (const feature of ['sessionStorage','AbortController','Evidence used','The provider returned no text answer.','Your local notes were not changed.','organizeInbox','Original note bodies, sources, project links and creation dates were preserved.']) assert.ok(assistant.includes(feature), 'Missing optional AI safety feature: ' + feature);
-assert.ok(/file\\.name\\.replace\\(\/\\.pdf\$\/i/.test(html), 'PDF file extension must be stripped safely');
-assert.ok(/getTextContent/.test(html), 'PDF text extraction must use the PDF.js text API');
+assert.ok(html.includes("file.name.replace(/\\\\.pdf$/i"), 'PDF file extension must be stripped safely');
+assert.ok(html.includes('getTextContent'), 'PDF text extraction must use the PDF.js text API');
 console.log('OpenBrain smoke checks passed: inline and external JavaScript parse; project planning, IndexedDB recovery, Markdown export, local retrieval, connections explorer and opt-in AI adapter are present.');
