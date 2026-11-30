@@ -105,7 +105,7 @@ A feature is complete only when its behavior is implemented, tested on a mobile-
 
 ## Implementation update (2026-11-30, project planning)
 
-Structured project records are now implemented in the repository: goal/outcome, status (Planning, Active, Blocked, Completed, On hold), next action, open questions, decisions, timestamps, editing and deletion. Notes can be linked to projects; project cards show linked-note counts, and deleting a project safely clears note associations without deleting notes or tasks. Existing projects using the earlier `description` field remain readable.
+Structured project records are now implemented in the repository: goal/outcome, status (Planning, Active, Blocked, Completed, On hold), next action, open questions, decisions, timestamps, editing and deletion. Notes can be linked to projects; project cards show linked-note counts, and deleting a project safely clears note associations without deleting notes or tasks. Notes also support `[[Exact note title]]` wiki links with clickable navigation and automatic backlinks. Existing projects using the earlier `description` field remain readable.
 
 ## Implementation update (2026-11-30, after MVP stabilization)
 
