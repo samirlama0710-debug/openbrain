@@ -36,6 +36,7 @@ test('imports Markdown locally and exports a JSON backup', async ({ page }) => {
     mimeType: 'text/markdown',
     buffer: Buffer.from('# Imported research\n\nKeep this source note.')
   });
+  await page.getByRole('button', { name: 'All notes' }).click();
   await expect(page.getByText('Imported research')).toBeVisible();
 
   const downloadPromise = page.waitForEvent('download');
@@ -122,7 +123,18 @@ test('delete-all removes current records and all recovery snapshots', async ({ p
   await page.getByRole('button', { name: 'Privacy & backup' }).click();
   page.on('dialog', dialog => dialog.accept());
   await page.locator('#wipe').click();
-  await expect(page.getByText('Your second brain is ready. Capture your first thought.')).toHaveCount(0);
+  await page.waitForFunction(() => new Promise(resolve => {
+    const request = indexedDB.open('openbrain-db', 2);
+    request.onerror = () => resolve(false);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction(['app', 'snapshots'], 'readonly');
+      const appRequest = tx.objectStore('app').get('state');
+      const snapshotRequest = tx.objectStore('snapshots').getAll();
+      tx.oncomplete = () => { resolve((appRequest.result?.notes || []).length === 0 && snapshotRequest.result.length === 0); db.close(); };
+      tx.onerror = () => { resolve(false); db.close(); };
+    };
+  }), { timeout: 10000 });
   await page.reload();
   const dbState = await page.evaluate(() => new Promise((resolve, reject) => {
     const request = indexedDB.open('openbrain-db', 2);
