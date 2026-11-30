@@ -5,7 +5,7 @@
 
 ## Live demo
 
-The current production build is hosted on Vercel: https://openbrain-rust.vercel.app/ . It is publicly accessible over HTTPS. This deployment was created from the repository's static files; GitHub-to-Vercel automatic redeployment is not connected yet. New repository commits will not automatically update this live deployment until the Git provider integration is installed and linked.
+The current production build is hosted on Vercel: https://openbrain-rust.vercel.app/ . The latest production deployment was manually uploaded from the GitHub repository and reached Vercel `READY` on 2026-11-30. GitHub-to-Vercel automatic redeployment is not connected yet; new commits require a new deployment until the GitHub integration is installed and linked.
 
 ## Current MVP
 - Create, edit and delete notes with categories and tags
@@ -21,7 +21,7 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 
 **AI honesty:** "Ask your brain" is currently a deterministic local retrieval feature, not a generative LLM. It never uploads notes. A model-powered assistant and automatic web/PDF ingestion remain roadmap items.
 
-## Run locally
+## Automated checks\n\nA GitHub Actions workflow (`.github/workflows/checks.yml`) runs `node scripts/smoke.mjs` on pushes and pull requests. It parses the inline application JavaScript and checks for core project-planning, IndexedDB, Markdown-export and local-retrieval UI markers.\n\n## Run locally
 Serve this directory over HTTP:
 ```bash
 python3 -m http.server 8080
