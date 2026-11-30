@@ -8,4 +8,5 @@ for (const [i, source] of scripts.entries()) new vm.Script(source, { filename: '
 for (const id of ['projectdlg','projectform','projecttitle','projectgoal','projectstatus','projectnext','projectquestions','projectdecisions','projectlink','mdfile','importmd']) assert.ok(html.includes('id="' + id + '"'), 'Missing project UI field: ' + id);
 for (const feature of ['function projectEditor','projectId','openQuestions','renderLinkedText','data-wiki-id','nextAction','decisions','IndexedDB','openBrainDB','markdownBackup','markdown-import','askform']) assert.ok(html.includes(feature), 'Missing expected feature marker: ' + feature);
 assert.ok(html.includes('data-project='), 'Project cards must be editable');
+for (const feature of ['originwarning','canonicalHost','Notes are stored separately for each website address','writeQueue=writeQueue.then']) assert.ok(html.includes(feature), 'Missing storage safety feature: ' + feature);
 console.log('OpenBrain smoke checks passed: inline JavaScript parses; project editor, planning fields, IndexedDB, Markdown export and local retrieval are present.');
