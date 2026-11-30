@@ -103,6 +103,10 @@ OpenBrain is a free, open-source AI second brain that anyone can use, including 
 A feature is complete only when its behavior is implemented, tested on a mobile-sized viewport, its data survives reload/export/import, privacy implications are documented, and the live deployment is verified. A successful HTTP response alone does not prove the feature works.
 
 
+## Implementation update (2026-11-30, project planning)
+
+Structured project records are now implemented in the repository: goal/outcome, status (Planning, Active, Blocked, Completed, On hold), next action, open questions, decisions, timestamps, editing and deletion. Existing projects using the earlier `description` field remain readable. Project deletion explicitly leaves notes and tasks untouched.
+
 ## Implementation update (2026-11-30, after MVP stabilization)
 
 The following Stage 1 features are now present in the repository:
@@ -116,7 +120,7 @@ The following Stage 1 features are now present in the repository:
 Still outstanding:
 - Browser-level automated interaction tests and iPhone Safari verification.
 - Schema-versioned, recoverable storage with stronger write-failure handling.
-- Rich project records (goal, status, decisions, open questions, next action).
+- Wiki links/backlinks and a full inspectable relationship graph.
 - Wiki links/backlinks and a full inspectable relationship graph.
 - Actual optional model adapter with user-owned credentials or a truly local model runtime.
 - Web/PDF/file ingestion and AI processing.
