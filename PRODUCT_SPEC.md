@@ -101,3 +101,23 @@ OpenBrain is a free, open-source AI second brain that anyone can use, including 
 ## Definition of done
 
 A feature is complete only when its behavior is implemented, tested on a mobile-sized viewport, its data survives reload/export/import, privacy implications are documented, and the live deployment is verified. A successful HTTP response alone does not prove the feature works.
+
+
+## Implementation update (2026-11-30, after MVP stabilization)
+
+The following Stage 1 features are now present in the repository:
+- Optional HTTP(S) source URL field on notes, with safe clickable source display.
+- Markdown export for notes, in addition to JSON backup/restore.
+- "Ask your brain" local keyword retrieval, ranking saved notes by title, tag and body matches and showing the exact matching notes. It is deliberately not described as generative AI.
+- Seven-day weekly review showing recently updated notes, open tasks, inbox items and repeated tags.
+- GitHub Pages deployment workflow runs on pushes to `main`.
+
+Still outstanding:
+- Browser-level automated interaction tests and iPhone Safari verification.
+- IndexedDB migration and schema-versioned, recoverable storage.
+- Rich project records (goal, status, decisions, open questions, next action).
+- Wiki links/backlinks and a full inspectable relationship graph.
+- Actual optional model adapter with user-owned credentials or a truly local model runtime.
+- Web/PDF/file ingestion and AI processing.
+- Encrypted opt-in sync.
+- Automatic Vercel Git integration: the Vercel GitHub integration is not installed for this repository. A manual production deployment can be made, but it does not make subsequent Git commits auto-deploy to Vercel.
