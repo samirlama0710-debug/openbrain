@@ -34,7 +34,7 @@ Open http://localhost:8080.
 This is a static site. Enable GitHub Pages in repository Settings → Pages and select **GitHub Actions** as the deployment source. The included workflow publishes the repository root.
 
 ## Privacy and limitations
-Data is stored in this browser using IndexedDB (with a localStorage fallback). It is not synchronized between devices and may be lost if browser/site data is cleared or evicted. Export regular JSON backups. Do not store sensitive information on shared devices.
+Data is stored in this browser using IndexedDB (with a localStorage fallback). It is not synchronized between devices and may be lost if browser/site data is cleared or evicted. Export regular JSON backups. Do not store sensitive information on shared devices. Storage is also isolated by website origin: the main `openbrain-rust.vercel.app` address, a Vercel preview URL and any alternate domain have separate browser databases. Export a JSON backup before switching URLs, then import it on the destination URL.
 
 This MVP does not yet provide generative LLM chat, automatic web/PDF ingestion, voice transcription, encrypted cloud sync or automatic AI organization. The local assistant only retrieves matching notes; it does not generate conclusions.
 
