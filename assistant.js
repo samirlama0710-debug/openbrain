@@ -33,6 +33,20 @@
         document.getElementById('aiKey').value = '';
       } catch (error) { setStatus(error.message); }
     }
+    if (event.target.closest('#recover')) {
+      if (!db) { alert('IndexedDB is unavailable in this browser; no recovery snapshots can be read.'); return; }
+      try {
+        const snapshots = await new Promise((resolve,reject) => {
+          const tx = db.transaction('snapshots','readonly'), store = tx.objectStore('snapshots');
+          const keys = store.getAllKeys(); keys.onerror = () => reject(keys.error);
+          keys.onsuccess = () => { const ordered = keys.result.sort((a,b)=>Number(b)-Number(a)); if (!ordered.length) return resolve(null); const req = store.get(ordered[0]); req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); };
+        });
+        if (!snapshots) { alert('No previous local snapshot is available yet.'); return; }
+        if (confirm('Restore the previous saved state? Current notes will be replaced. Export a backup first if you want to keep the current state.')) {
+          state = normalizeState(snapshots); save(); await writeQueue; render(); alert('Previous local snapshot restored.');
+        }
+      } catch (error) { alert('Could not restore snapshot: '+error.message); }
+    }
     if (event.target.closest('#clearai')) {
       Object.values(configKeys).forEach(key => sessionStorage.removeItem(key));
       populate();
