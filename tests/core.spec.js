@@ -78,3 +78,64 @@ test('serves a valid PWA manifest and service worker', async ({ page, request })
   expect(worker.ok()).toBeTruthy();
   expect(await worker.text()).toContain('openbrain-shell-');
 });
+
+test('requires explicit consent before sending matching notes to the configured provider', async ({ page }) => {
+  await page.getByRole('button', { name: /Capture a thought/ }).first().click();
+  await page.locator('#title').fill('Private meeting note');
+  await page.locator('#body').fill('The confidential project milestone is scheduled for Friday.');
+  await page.getByRole('button', { name: 'Save note' }).click();
+
+  await page.getByRole('button', { name: 'Privacy & backup' }).click();
+  await page.locator('#aiEndpoint').fill('https://provider.example/v1/chat/completions');
+  await page.locator('#aiModel').fill('test-model');
+  await page.locator('#aiKey').fill('test-key-not-real');
+  await page.locator('#saveai').click();
+
+  let sentPayload;
+  await page.route('https://provider.example/v1/chat/completions', async route => {
+    sentPayload = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ choices: [{ message: { content: 'The milestone is Friday. [1]' } }] })
+    });
+  });
+
+  await page.getByRole('button', { name: 'Ask your brain' }).click();
+  await page.locator('#question').fill('When is the project milestone?');
+  await page.getByRole('button', { name: 'Ask my brain' }).click();
+  await expect(page.getByText('Private meeting note')).toBeVisible();
+  expect(sentPayload).toBeUndefined();
+
+  await page.locator('#aiconsent').check();
+  await page.getByRole('button', { name: 'Ask my brain' }).click();
+  await expect(page.getByText('The milestone is Friday. [1]')).toBeVisible();
+  expect(sentPayload.messages[1].content).toContain('confidential project milestone');
+});
+
+test('delete-all removes current records and all recovery snapshots', async ({ page }) => {
+  await page.getByRole('button', { name: /Capture a thought/ }).first().click();
+  await page.locator('#title').fill('Data to delete');
+  await page.locator('#body').fill('This must not remain in snapshots.');
+  await page.getByRole('button', { name: 'Save note' }).click();
+  await page.reload();
+  await page.getByRole('button', { name: 'Privacy & backup' }).click();
+  page.on('dialog', dialog => dialog.accept());
+  await page.locator('#wipe').click();
+  await expect(page.getByText('Your second brain is ready. Capture your first thought.')).toHaveCount(0);
+  await page.reload();
+  const dbState = await page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('openbrain-db', 2);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction(['app', 'snapshots'], 'readonly');
+      const appRequest = tx.objectStore('app').get('state');
+      const snapshotRequest = tx.objectStore('snapshots').getAll();
+      tx.oncomplete = () => { resolve({ state: appRequest.result, snapshots: snapshotRequest.result }); db.close(); };
+      tx.onerror = () => reject(tx.error);
+    };
+  }));
+  expect(dbState.state.notes).toHaveLength(0);
+  expect(dbState.snapshots).toHaveLength(0);
+});
