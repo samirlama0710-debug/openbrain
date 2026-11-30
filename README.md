@@ -20,9 +20,9 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 - "Ask your brain": on-device keyword retrieval over saved notes, showing matching source notes
 - JSON backup/restore, Markdown export and local Markdown import
 - Responsive mobile-first interface and offline app shell
-- IndexedDB-first browser storage with automatic migration from the previous localStorage MVP and a best-effort localStorage mirror; no analytics and no external AI calls
+- IndexedDB-first browser storage with automatic migration from the previous localStorage MVP, a best-effort localStorage mirror and up to five previous local recovery snapshots; no analytics
 
-**AI honesty:** "Ask your brain" is currently a deterministic local retrieval feature, not a generative LLM. It never uploads notes. A model-powered assistant and automatic web/PDF ingestion remain roadmap items.
+**AI honesty:** "Ask your brain" always offers deterministic local retrieval. An optional OpenAI-compatible chat-completions adapter can generate answers from the top matching note excerpts only after per-question consent. Users supply their own endpoint, model and key; the key is held in tab session storage and is not included in backups. Provider costs, retention and privacy are controlled by that provider. No AI key is required for the free core.
 
 ## Automated checks\n\nA GitHub Actions workflow (`.github/workflows/checks.yml`) runs `node scripts/smoke.mjs` on pushes and pull requests. It parses the inline application JavaScript and checks for core project-planning, IndexedDB, Markdown-export and local-retrieval UI markers.\n\n## Run locally
 Serve this directory over HTTP:
@@ -37,12 +37,12 @@ This is a static site. Enable GitHub Pages in repository Settings → Pages and 
 ## Privacy and limitations
 Data is stored in this browser using IndexedDB (with a localStorage fallback). It is not synchronized between devices and may be lost if browser/site data is cleared or evicted. Export regular JSON backups. Do not store sensitive information on shared devices. Storage is also isolated by website origin: the main `openbrain-rust.vercel.app` address, a Vercel preview URL and any alternate domain have separate browser databases. Export a JSON backup before switching URLs, then import it on the destination URL.
 
-This MVP does not yet provide generative LLM chat, automatic web/PDF ingestion, voice transcription, encrypted cloud sync or automatic AI organization. The local assistant only retrieves matching notes; it does not generate conclusions.
+Automatic web/PDF ingestion, voice transcription, encrypted cloud sync and automatic AI organization are not yet implemented. Optional AI answers require a user-supplied compatible provider and explicit per-question consent.
 
 ## Roadmap
 1. Verify deployment and mobile browser behavior.
 2. Improve data integrity, accessibility and automated tests.
-3. Add optional, opt-in AI integrations with clear privacy disclosures.
+3. Expand the optional, opt-in AI adapter and add provider-specific verification tests.
 4. Add importers and source-linked knowledge retrieval.
 5. Consider encrypted sync only after a sound threat model.
 
