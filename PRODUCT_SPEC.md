@@ -27,7 +27,7 @@ OpenBrain is a free, open-source AI second brain that anyone can use, including 
 | Weekly Review | Surface recurring ideas, contradictions, open loops and three useful priorities for the next week. |
 | Search | Search across all saved knowledge quickly on-device. |
 | Connections | Link related notes, projects, people, sources and ideas; make links inspectable and editable. |
-| Import / Export | Portable JSON and Markdown export/import; never trap user data. |
+| Import / Export | Portable JSON and Markdown, plain-text and sanitized HTML import plus Markdown export; never trap user data. |
 
 ## Capture and organization workflow
 
@@ -124,6 +124,6 @@ Still outstanding:
 - Schema-versioned IndexedDB v2 with up to five previous local snapshots and a manual recovery action; continue testing Safari storage failure and quota scenarios.
 - A basic connections explorer for explicit wiki links, project associations and unlinked notes is implemented; a richer visual graph remains planned.
 - Verify optional AI adapter against real providers and add a provider connection test; no provider key is bundled.
-- Web/PDF ingestion and AI-assisted processing; Markdown import is present.
+- PDF/web ingestion and AI-assisted processing; Markdown, plain-text and sanitized HTML file import are present.
 - Encrypted opt-in sync.
 - Vercel Git integration: verified on 2026-11-30. Commits pushed to `main` trigger Git-sourced Vercel production deployments that reach `READY`. The canonical user-facing domain is `https://openbrain-rust.vercel.app/`. Browser data remains isolated by origin; preview and production URLs do not share local IndexedDB/localStorage.
