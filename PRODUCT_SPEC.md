@@ -125,5 +125,6 @@ Still outstanding:
 - A basic connections explorer for explicit wiki links, project associations and unlinked notes is implemented; a richer visual graph remains planned.
 - Verify optional AI adapter against real providers and add a provider connection test; no provider key is bundled.
 - PDF/web ingestion and AI-assisted processing; Markdown, plain-text and sanitized HTML file import are present.
+- AI-assisted inbox organization is implemented: explicit confirmation before sending up to 20 note titles/excerpts to the user-configured provider; strict response validation; original note bodies, source URLs, project links and creation dates are preserved.
 - Encrypted opt-in sync.
 - Vercel Git integration: verified on 2026-11-30. Commits pushed to `main` trigger Git-sourced Vercel production deployments that reach `READY`. The canonical user-facing domain is `https://openbrain-rust.vercel.app/`. Browser data remains isolated by origin; preview and production URLs do not share local IndexedDB/localStorage.
