@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(s => s.trim());
+const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(s => s.trim());
 assert.ok(scripts.length, 'Expected an inline application script');
 for (const [i, source] of scripts.entries()) new vm.Script(source, { filename: 'index.html:inline-script-' + i });
 for (const id of ['projectdlg','projectform','projecttitle','projectgoal','projectstatus','projectnext','projectquestions','projectdecisions']) assert.ok(html.includes('id="' + id + '"'), 'Missing project UI field: ' + id);
