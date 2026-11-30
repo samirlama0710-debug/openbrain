@@ -171,3 +171,56 @@ test('tests an AI provider using a note-free request', async ({ page }) => {
   await expect(page.locator('#aistatus')).toContainText('Connection test passed');
   expect(payload.messages).toEqual([{ role: 'user', content: 'Reply with exactly OPENBRAIN_OK.' }]);
 });
+
+function createPdfFixture() {
+  const stream = 'BT /F1 18 Tf 20 90 Td (Hello from OpenBrain PDF) Tj ET';
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 144] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Length ' + Buffer.byteLength(stream, 'latin1') + ' >>\nstream\n' + stream + '\nendstream'
+  ];
+  let pdf = '%PDF-1.4\n';
+  const offsets = [0];
+  objects.forEach((object, index) => {
+    offsets.push(Buffer.byteLength(pdf, 'latin1'));
+    pdf += (index + 1) + ' 0 obj\n' + object + '\nendobj\n';
+  });
+  const xrefOffset = Buffer.byteLength(pdf, 'latin1');
+  pdf += 'xref\n0 6\n0000000000 65535 f \n';
+  offsets.slice(1).forEach(offset => { pdf += String(offset).padStart(10, '0') + ' 00000 n \n'; });
+  pdf += 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF';
+  return Buffer.from(pdf, 'latin1');
+}
+
+test('extracts selectable PDF text locally through PDF.js', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.getByRole('button', { name: 'Privacy & backup' }).click();
+  await page.locator('#mdfile').setInputFiles({
+    name: 'browser-import.pdf',
+    mimeType: 'application/pdf',
+    buffer: createPdfFixture()
+  });
+  await page.getByRole('button', { name: 'All notes' }).click();
+  await expect(page.getByText('browser-import')).toBeVisible({ timeout: 30000 });
+  await expect(page.getByText(/Hello from OpenBrain PDF/)).toBeVisible({ timeout: 30000 });
+});
+
+test('restores the previous local snapshot without deleting the current record', async ({ page }) => {
+  await page.getByRole('button', { name: /Capture a thought/ }).first().click();
+  await page.locator('#title').fill('First saved state');
+  await page.locator('#body').fill('This is the earlier snapshot.');
+  await page.getByRole('button', { name: 'Save note' }).click();
+  await page.getByRole('button', { name: /Capture a thought/ }).first().click();
+  await page.locator('#title').fill('Second saved state');
+  await page.locator('#body').fill('This is the later state.');
+  await page.getByRole('button', { name: 'Save note' }).click();
+
+  page.on('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: 'Privacy & backup' }).click();
+  await page.locator('#recover').click();
+  await page.getByRole('button', { name: 'All notes' }).click();
+  await expect(page.getByText('First saved state')).toBeVisible();
+  await expect(page.getByText('Second saved state')).toHaveCount(0);
+});
