@@ -120,11 +120,22 @@ The following Stage 1 features are now present in the repository:
 - The service worker shell cache was bumped to `openbrain-shell-v3` to invalidate stale installed app shells.
 
 Still outstanding:
-- Browser-level automated interaction tests and iPhone Safari verification.
+- Playwright browser interaction suite added for Chromium and WebKit mobile viewport; await green CI before treating browser coverage as verified. Physical iPhone Safari verification remains outstanding.
 - Schema-versioned IndexedDB v2 with up to five previous local snapshots and a manual recovery action; continue testing Safari storage failure and quota scenarios.
 - A basic connections explorer for explicit wiki links, project associations and unlinked notes is implemented; a richer visual graph remains planned.
-- Verify optional AI adapter against real providers and add a provider connection test; no provider key is bundled.
+- A note-free provider connection test is implemented. Real provider interoperability, CORS and provider-specific behavior still require testing with a user-owned endpoint/key; no key is bundled.
 - PDF file import is implemented using Mozilla PDF.js 6.5.438 loaded on demand from jsDelivr; text extraction occurs locally in the browser, with 20 MB, 100-page and 100,000-character limits. Scanned image-only PDFs require OCR and are not supported. Markdown, plain-text and sanitized HTML file import are also present.
 - AI-assisted inbox organization is implemented: explicit confirmation before sending up to 20 note titles/excerpts to the user-configured provider; strict response validation; original note bodies, source URLs, project links and creation dates are preserved.
-- Encrypted opt-in sync.
+- Encrypted opt-in cross-device sync; no remote storage/auth backend is configured.
 - Vercel Git integration: verified on 2026-11-30. Commits pushed to `main` trigger Git-sourced Vercel production deployments that reach `READY`. The canonical user-facing domain is `https://openbrain-rust.vercel.app/`. Browser data remains isolated by origin; preview and production URLs do not share local IndexedDB/localStorage.
+
+
+## Implementation update (2026-11-30, reliability and browser QA)
+
+- Added Playwright browser tests configured for Chromium and WebKit at an iPhone-sized viewport. Coverage includes note capture/persistence/search, tasks, Markdown import, JSON backup export, local-only retrieval, consent-gated AI requests, note-free provider connection tests, delete-all cleanup and PWA resource checks. CI results must be green before this suite is considered verified.
+- Added an explicit AI provider connection test. It sends a minimal prompt without saved note content and is user-triggered.
+- Added browser storage usage/quota and persistent-storage status diagnostics where supported.
+- Added iPhone Safari Home Screen installation instructions.
+- Corrected delete-all behavior so it clears IndexedDB recovery snapshots and this tab's AI provider settings in addition to current notes/tasks/projects.
+- Confirmed that iPhone Safari physical-device verification cannot be completed by a Linux WebKit viewport runner. It remains a release checklist item.
+- Confirmed that Blockworks crypto data is not relevant to this local-first personal knowledge product; no crypto market dependency was added.
