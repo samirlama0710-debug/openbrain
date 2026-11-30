@@ -25,7 +25,11 @@ The current production build is hosted on Vercel: https://openbrain-rust.vercel.
 
 **AI honesty:** "Ask your brain" always offers deterministic local retrieval. An optional OpenAI-compatible chat-completions adapter can generate answers from the top matching note excerpts only after per-question consent. Users supply their own endpoint, model and key; the key is held in tab session storage and is not included in backups. Provider costs, retention and privacy are controlled by that provider. No AI key is required for the free core.
 
-## Automated checks\n\nA GitHub Actions workflow (`.github/workflows/checks.yml`) runs `node scripts/smoke.mjs` on pushes and pull requests. It parses the inline application JavaScript and checks for core project-planning, IndexedDB, Markdown-export and local-retrieval UI markers.\n\n## Run locally
+## Automated checks
+
+GitHub Actions runs `node scripts/smoke.mjs` on pushes and pull requests. The smoke suite parses the inline app script and `assistant.js`, then checks the main project, storage/recovery, note-linking, import, local-retrieval and opt-in AI features. These are source-level checks; they do not replace browser interaction tests.
+
+## Run locally
 Serve this directory over HTTP:
 ```bash
 python3 -m http.server 8080
@@ -38,13 +42,13 @@ This is a static site. Enable GitHub Pages in repository Settings → Pages and 
 ## Privacy and limitations
 Data is stored in this browser using IndexedDB (with a localStorage fallback). It is not synchronized between devices and may be lost if browser/site data is cleared or evicted. Export regular JSON backups. Do not store sensitive information on shared devices. Storage is also isolated by website origin: the main `openbrain-rust.vercel.app` address, a Vercel preview URL and any alternate domain have separate browser databases. Export a JSON backup before switching URLs, then import it on the destination URL.
 
-Automatic webpage clipping, voice transcription, OCR for scanned PDFs and encrypted cloud sync are not yet implemented. AI-assisted inbox organization is opt-in and requires a user-supplied provider. Optional AI answers require a user-supplied compatible provider and explicit per-question consent.
+Automatic webpage clipping, voice transcription, OCR for scanned image-only PDFs and encrypted cloud sync are not yet implemented. PDF text import loads PDF.js 6.5.438 on demand from jsDelivr; text extraction runs locally in the browser and is limited to 20 MB, 100 pages and 100,000 extracted characters. AI-assisted inbox organization is opt-in and requires a user-supplied provider. Optional AI answers require a user-supplied compatible provider and explicit per-question consent.
 
 ## Roadmap
-1. Verify deployment and mobile browser behavior.
+1. Add browser-level interaction tests and verify iPhone Safari behavior.
 2. Improve data integrity, accessibility and automated tests.
 3. Expand the optional, opt-in AI adapter and add provider-specific verification tests.
-4. Add importers and source-linked knowledge retrieval.
+4. Add more local import formats (such as DOCX/EPUB) and an optional, user-triggered webpage clipper.
 5. Consider encrypted sync only after a sound threat model.
 
 ## License
