@@ -1,0 +1,42 @@
+name: OpenBrain quality checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Extract and syntax-check inline JavaScript
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\\s[^>]*)?>(.*?)</script>", html, re.S | re.I)
+          assert scripts, "No inline JavaScript found"
+          Path("/tmp/openbrain.js").write_text("\\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/openbrain.js
+      - name: Check required product surfaces
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          required = [
+              'data-view="assistant"', 'data-view="weekly"', 'id="sourceurl"',
+              'function markdownBackup()', "id!=='askform'", "if(view==='weekly')",
+              "openbrain-backup", "navigator.serviceWorker.register"
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("Missing product surfaces: " + ", ".join(missing))
+          print("OpenBrain product smoke checks passed.")
+          PY
