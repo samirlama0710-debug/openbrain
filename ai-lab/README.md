@@ -1,54 +1,44 @@
-# SAMIR AI Lab — Stage 1: Train a tiny language model
+# SAMIR AI Lab — Stage 2
 
-This is the first hands-on experiment for learning how a language model works. It starts with randomly initialized neural-network weights, builds a character vocabulary, creates next-character training examples, calculates cross-entropy loss, and updates weights with AdamW.
+This module has two distinct parts:
+1. A small causal Transformer trained from random weights, for learning tokenization, embeddings, positional embeddings, masked self-attention, residual blocks, loss, gradients and generation.
+2. A local OpenAI-compatible adapter that forwards chat requests to an Ollama model. This is the practical assistant-model path; the educational toy Transformer is not a capable chatbot.
 
-**Important:** this is a tiny educational character-level model, not ChatGPT, not a general-purpose assistant, and not a commercially useful foundation model. Its purpose is to make the training loop understandable and measurable.
-
-## Requirements
-- Python 3.10+
-- PyTorch 2.x
-
-## Run locally
+## CPU-first setup
 ```bash
 python -m venv .venv
-# macOS/Linux
-source .venv/bin/activate
-# Windows PowerShell
-.venv\\Scripts\\Activate.ps1
-pip install torch
-python tiny_language_model.py --steps 500
-```
-
-## Run tests
-```bash
+# macOS/Linux: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+cd ai-lab
+python tiny_transformer.py --steps 300
 python -m unittest -v
 ```
+The checkpoint is saved to `checkpoints/tiny_transformer.pt`. Generated text will be poor because this model and dataset are intentionally small.
 
-## Try it in Google Colab
-1. Open https://colab.research.google.com/ and create a new notebook.
-2. Upload `tiny_language_model.py` and `test_tiny_language_model.py`, or clone this repository.
-3. Run `!pip install torch` if PyTorch is unavailable.
-4. Run `!python tiny_language_model.py --steps 500`.
-5. Run `!python -m unittest -v`.
+## Free Google Colab
+Create a notebook at https://colab.research.google.com/, upload `tiny_transformer.py` and `test_tiny_transformer.py`, then run:
+```python
+!pip install torch
+!python tiny_transformer.py --steps 300
+!python -m unittest -v
+```
+GPU availability in Colab is not guaranteed; CPU is sufficient for this small experiment.
 
-The free Colab runtime is temporary and GPU availability is not guaranteed. This small experiment is designed to run on CPU too.
+## Local assistant adapter
+Install Ollama from https://ollama.com/, then download a small model that fits your machine. For example, after checking your available RAM:
+```bash
+ollama pull qwen2.5:0.5b
+cd ai-lab
+uvicorn assistant_api:app --host 127.0.0.1 --port 8000
+```
+Test `GET http://127.0.0.1:8000/health` and send an OpenAI-compatible request to `POST /v1/chat/completions`. The adapter binds to localhost. Do not expose it to the public internet. Set `SAMIR_AI_API_KEY` to require a bearer token. Never commit secrets.
 
-## What you are learning
-1. **Vocabulary:** turn each unique character into an integer ID.
-2. **Training examples:** use the previous eight characters to predict the next one.
-3. **Embedding:** turn integer IDs into trainable vectors.
-4. **Neural network:** combine context vectors and produce scores for the next character.
-5. **Loss:** cross-entropy measures how far predictions are from the correct next character.
-6. **Backpropagation:** calculate gradients that indicate how weights should change.
-7. **Optimizer:** AdamW updates the weights to reduce prediction error.
-8. **Generation:** repeatedly predict and sample the next character.
+## Important integration limitation
+The current OpenBrain browser provider settings require HTTPS. This local adapter uses HTTP on localhost. Do not remove the HTTPS protection or expose the local server publicly to work around it. A secure same-origin backend or authenticated HTTPS deployment is needed for direct browser integration.
 
-## Experiments
-- Change `--steps` to 100, 500, and 2,000. Compare final loss and generated text.
-- Change `--seed-text` to a phrase that exists in the training corpus.
-- Add more original training text to `DEFAULT_CORPUS` and compare results.
-- Change the context window and embedding dimensions in the code.
-- Keep a log of each experiment; do not judge a model only by one generated sample.
+## Business validation
+Interview five potential users about one repetitive workflow before choosing a product. Measure task time saved, answer accuracy against reviewed examples, cost per 100 requests, repeat usage, and willingness to pay.
 
 ## Next stage
-After understanding this model, move to tokenization, train/validation splits, a small Transformer, then connect a locally runnable open model to the OpenBrain application. The application should keep a provider interface so the model can be replaced without rewriting the UI.
+Identify laptop hardware, add a subword tokenizer and a larger curated dataset, evaluate on held-out examples, and connect OpenBrain through a secure backend.
