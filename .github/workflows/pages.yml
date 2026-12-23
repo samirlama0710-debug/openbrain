@@ -19,6 +19,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build same-origin PDF.js assets
+        run: |
+          npm install --no-audit --no-fund
+          mkdir -p /tmp/openbrain-site
+          tar --exclude='./.git' --exclude='./.github' --exclude='./node_modules' --exclude='./.gitignore' -cf - . | tar -xf - -C /tmp/openbrain-site
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -26,7 +35,7 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: /tmp/openbrain-site
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
