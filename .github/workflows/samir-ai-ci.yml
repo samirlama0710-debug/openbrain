@@ -1,0 +1,40 @@
+name: SAMIR AI quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-ai-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ai-lab/requirements.txt
+      - name: Install AI lab dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r ai-lab/requirements.txt
+      - name: Run Transformer tests
+        working-directory: ai-lab
+        run: python -m unittest -v test_tiny_transformer.py
+      - name: Train a short reproducible model
+        working-directory: ai-lab
+        run: python tiny_transformer.py --steps 5 --output /tmp/samir-ai-smoke.pt
+
+  app-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run test:smoke
