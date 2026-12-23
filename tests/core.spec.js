@@ -100,6 +100,7 @@ test('requires explicit consent before sending matching notes to the configured 
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' },
       body: JSON.stringify({ choices: [{ message: { content: 'The milestone is Friday. [1]' } }] })
     });
   });
@@ -169,6 +170,7 @@ test('tests an AI provider using a note-free request', async ({ page }) => {
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
+      headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' },
       body: JSON.stringify({ choices: [{ message: { content: 'OPENBRAIN_OK' } }] })
     });
   });
