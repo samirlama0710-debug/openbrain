@@ -96,11 +96,20 @@ test('requires explicit consent before sending matching notes to the configured 
 
   let sentPayload;
   await page.route('https://provider.example/v1/chat/completions', async route => {
+    if (route.request().method() === 'OPTIONS') {
+      await route.fulfill({ status: 204, headers: {
+        'Access-Control-Allow-Origin': 'http://127.0.0.1:4173',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+        'Access-Control-Max-Age': '600'
+      }});
+      return;
+    }
     sentPayload = route.request().postDataJSON();
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' },
+      headers: { 'Access-Control-Allow-Origin': 'http://127.0.0.1:4173', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' },
       body: JSON.stringify({ choices: [{ message: { content: 'The milestone is Friday. [1]' } }] })
     });
   });
@@ -166,11 +175,20 @@ test('tests an AI provider using a note-free request', async ({ page }) => {
   await page.locator('#saveai').click();
   let payload;
   await page.route('https://provider.example/v1/chat/completions', async route => {
+    if (route.request().method() === 'OPTIONS') {
+      await route.fulfill({ status: 204, headers: {
+        'Access-Control-Allow-Origin': 'http://127.0.0.1:4173',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+        'Access-Control-Max-Age': '600'
+      }});
+      return;
+    }
     payload = route.request().postDataJSON();
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' },
+      headers: { 'Access-Control-Allow-Origin': 'http://127.0.0.1:4173', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' },
       body: JSON.stringify({ choices: [{ message: { content: 'OPENBRAIN_OK' } }] })
     });
   });
@@ -203,6 +221,11 @@ function createPdfFixture() {
 
 test('extracts selectable PDF text locally through PDF.js', async ({ page }) => {
   test.setTimeout(90000);
+  const pdfModule = await page.request.get('/vendor/pdfjs/pdf.mjs');
+  const pdfWorker = await page.request.get('/vendor/pdfjs/pdf.worker.mjs');
+  expect(pdfModule.ok(), 'locally hosted PDF.js module must exist').toBeTruthy();
+  expect(pdfWorker.ok(), 'locally hosted PDF.js worker must exist').toBeTruthy();
+  page.on('dialog', async dialog => { console.log('PDF import result:', dialog.message()); await dialog.accept(); });
   await page.getByRole('button', { name: 'Privacy & backup' }).click();
   await page.locator('#mdfile').setInputFiles({
     name: 'browser-import.pdf',
