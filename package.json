@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "test:smoke": "node scripts/smoke.mjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "postinstall": "node scripts/copy-pdfjs.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
   }
 }
